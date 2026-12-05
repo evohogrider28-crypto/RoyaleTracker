@@ -1,4 +1,5 @@
 
+
 name: Build RoyaleTracker APK
 
 on:
@@ -38,16 +39,22 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-                with:
+        with:
           packages: platform-tools
+
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses
+
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
-          gradle --version
           gradle assembleDebug
 
       - name: Upload APK
@@ -55,3 +62,4 @@ jobs:
         with:
           name: RoyaleTracker-APK
           path: extracted/**/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
